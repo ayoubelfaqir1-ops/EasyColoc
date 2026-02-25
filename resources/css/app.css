@@ -1,3 +1,325 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+[x-cloak] {
+    display: none;
+}
+
+/* Light mode variables */
+:root {
+    --bg-primary: 249 250 251;
+    --bg-secondary: 255 255 255;
+    --bg-tertiary: 243 244 246;
+    --text-primary: 17 24 39;
+    --text-secondary: 107 114 128;
+    --text-tertiary: 156 163 175;
+    --border-primary: 229 231 235;
+    --border-secondary: 243 244 246;
+}
+
+/* Base UI surfaces */
+.surface-card {
+    @apply rounded-xl border border-gray-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900;
+}
+
+/* Form elements */
+.form-label {
+    @apply text-sm font-medium text-gray-700 dark:text-slate-300;
+}
+
+.form-input {
+    @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-sky-500 focus:ring-sky-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500;
+}
+
+.form-select {
+    @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-sky-500 focus:ring-sky-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100;
+}
+
+.form-textarea {
+    @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-sky-500 focus:ring-sky-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500;
+}
+
+.badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+
+/* KPI Cards */
+.kpi-card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6 transition-all duration-200;
+}
+
+.kpi-card:hover {
+    @apply shadow-md transform -translate-y-1;
+}
+
+.kpi-title {
+    @apply text-sm font-medium text-gray-600 mb-2;
+}
+
+.kpi-value {
+    @apply text-2xl font-bold text-gray-900 mb-1;
+}
+
+.kpi-change {
+    @apply text-sm font-medium;
+}
+
+.trend-up {
+    @apply text-green-600;
+}
+
+.trend-down {
+    @apply text-red-600;
+}
+
+/* Enhanced Table Styling */
+.modern-table {
+    @apply w-full text-sm border-separate border-spacing-0;
+}
+
+.modern-table thead {
+    @apply bg-gradient-to-r from-slate-50/90 to-slate-100/90 dark:from-slate-800/90 dark:to-slate-900/90;
+}
+
+.modern-table thead th {
+    @apply px-6 py-4 text-left font-semibold text-slate-700 text-xs uppercase tracking-wider border-b border-slate-200/60 dark:border-slate-700/60 dark:text-slate-300;
+}
+
+.modern-table tbody tr {
+    @apply relative;
+    /* Override any default hover effects */
+    transition: none !important;
+    transform: none !important;
+}
+
+.modern-table tbody tr:hover,
+.modern-table tbody tr:focus,
+.modern-table tbody tr:active {
+    /* Completely disable all hover effects */
+    background-color: transparent !important;
+    transform: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+}
+
+.modern-table tbody td {
+    @apply px-6 py-4 border-b border-slate-100/60 dark:border-slate-800/60 text-slate-700 dark:text-slate-300 relative z-10;
+    /* Override any default hover effects */
+    transition: none !important;
+    transform: none !important;
+}
+
+.modern-table tbody tr:hover td,
+.modern-table tbody tr:focus td,
+.modern-table tbody tr:active td {
+    /* Completely disable all hover effects on cells */
+    background-color: transparent !important;
+    color: inherit !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+/* Table Cell Enhancements */
+.modern-table tbody td:first-child {
+    @apply rounded-l-lg;
+}
+
+.modern-table tbody td:last-child {
+    @apply rounded-r-lg;
+}
+
+/* Table Status Indicators */
+.table-status-active {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400;
+}
+
+.table-status-pending {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400;
+}
+
+.table-status-inactive {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-600 dark:bg-slate-700/50 dark:text-slate-400;
+}
+
+.table-status-overdue {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400;
+}
+
+/* Table Action Buttons */
+.table-action-btn {
+    @apply inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors duration-200 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-700;
+}
+
+/* Table Empty State */
+.table-empty-state {
+    @apply py-12 text-center;
+}
+
+.table-empty-state-icon {
+    @apply mx-auto h-16 w-16 text-slate-300 dark:text-slate-600 mb-4;
+}
+
+.table-empty-state-title {
+    @apply text-lg font-medium text-slate-900 dark:text-slate-100 mb-2;
+}
+
+.table-empty-state-description {
+    @apply text-slate-500 dark:text-slate-400;
+}
+
+/* Table Loading State */
+.table-loading {
+    @apply animate-pulse;
+}
+
+.table-loading td {
+    @apply bg-slate-100 dark:bg-slate-800;
+}
+
+.table-loading td::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-slate-200 to-transparent animate-pulse;
+}
+
+/* Responsive Table */
+.table-responsive {
+    @apply overflow-x-auto rounded-xl border border-slate-200/60 dark:border-slate-800/60 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm;
+}
+
+.table-responsive .modern-table {
+    @apply min-w-full;
+}
+
+/* Table Card View (Mobile) */
+.table-card {
+    @apply bg-white/95 rounded-xl border border-slate-200/60 p-4 backdrop-blur-sm dark:bg-slate-900/95 dark:border-slate-800/60;
+}
+
+.table-card-header {
+    @apply flex items-center justify-between mb-3 pb-3 border-b border-slate-200/60 dark:border-slate-800/60;
+}
+
+.table-card-title {
+    @apply font-semibold text-slate-900 dark:text-slate-100;
+}
+
+.table-card-status {
+    @apply text-xs font-medium;
+}
+
+.table-card-content {
+    @apply space-y-2;
+}
+
+.table-card-row {
+    @apply flex justify-between items-center py-2;
+}
+
+.table-card-label {
+    @apply text-sm text-slate-500 dark:text-slate-400;
+}
+
+.table-card-value {
+    @apply text-sm font-medium text-slate-900 dark:text-slate-100;
+}
+
+/* Status Badges */
+.status-settled {
+    @apply bg-green-100 text-green-800;
+}
+
+.status-pending {
+    @apply bg-yellow-100 text-yellow-800;
+}
+
+.status-overdue {
+    @apply bg-red-100 text-red-800;
+}
+
+/* Role Badges */
+.role-admin {
+    @apply bg-purple-100 text-purple-800;
+}
+
+.role-owner {
+    @apply bg-blue-100 text-blue-800;
+}
+
+.role-member {
+    @apply inline-flex items-center rounded-full bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:bg-slate-500/10 dark:text-slate-400;
+}
+
+/* Navigation */
+.nav-link {
+    @apply flex items-center px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200 relative overflow-hidden;
+}
+
+.nav-link:not(.active) {
+    @apply text-slate-600 hover:text-slate-900 hover:bg-slate-50 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70;
+}
+
+.nav-link.active {
+    @apply bg-sky-50 text-sky-600 dark:bg-sky-500/10 dark:text-sky-400;
+}
+
+.nav-link::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-sky-500/10 to-emerald-500/10 opacity-0 transition-opacity duration-200;
+}
+
+.nav-link:hover::before {
+    @apply opacity-100;
+}
+
+/* Balance Cards */
+.balance-positive {
+    @apply text-green-600 bg-green-50 border border-green-200;
+}
+
+.balance-negative {
+    @apply text-red-600 bg-red-50 border border-red-200;
+}
+
+/* Action Buttons */
+.action-button {
+    @apply p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors duration-200;
+}
+
+/* Skeleton Loading */
+.skeleton {
+    @apply bg-gray-200 rounded animate-pulse;
+}
+
+/* Empty States */
+.empty-state {
+    @apply text-center py-12;
+}
+
+.empty-state-icon {
+    @apply mx-auto h-24 w-24 text-gray-400 mb-4;
+}
+
+.empty-state-title {
+    @apply text-lg font-medium text-gray-900 mb-2;
+}
+
+.empty-state-description {
+    @apply text-gray-600 mb-6;
+}
+
+/* Charts */
+.chart-container {
+    @apply bg-white p-4 rounded-lg border border-gray-200;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .kpi-card {
+        @apply p-4;
+    }
+    
+    .kpi-value {
+        @apply text-xl;
+    }
+}
